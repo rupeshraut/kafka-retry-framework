@@ -1,0 +1,35 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Kafka Retry Framework - Core Module'
+
+dependencies {
+    // Kafka
+    api 'org.apache.kafka:kafka-clients:3.7.0'
+    api 'org.springframework.kafka:spring-kafka'
+    
+    // Spring Core
+    api 'org.springframework:spring-context'
+    api 'org.springframework:spring-tx'
+    
+    // Jackson for serialization
+    api 'com.fasterxml.jackson.core:jackson-databind'
+    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+    
+    // Observability
+    api 'io.micrometer:micrometer-core'
+    api 'io.micrometer:micrometer-tracing'
+    
+    // SLF4J
+    api 'org.slf4j:slf4j-api'
+    
+    // Validation
+    implementation 'jakarta.validation:jakarta.validation-api'
+    
+    // Testing
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.testcontainers:kafka:1.19.8'
+    testImplementation 'org.awaitility:awaitility:4.2.1'
+}

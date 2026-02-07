@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot'
+}
+
+description = 'Kafka Retry Framework - Sample Application'
+
+dependencies {
+    implementation project(':kafka-retry-spring-boot-starter')
+    implementation project(':kafka-retry-admin')
+    
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    
+    // Micrometer for metrics
+    implementation 'io.micrometer:micrometer-registry-prometheus'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+    testImplementation 'org.testcontainers:kafka:1.19.8'
+    testImplementation 'org.awaitility:awaitility:4.2.1'
+}
+
+springBoot {
+    mainClass = 'com.example.kafka.retry.sample.SampleApplication'
+}

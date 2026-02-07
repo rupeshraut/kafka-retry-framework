@@ -1,0 +1,94 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: kafka-retry-sample
+  
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+    consumer:
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+
+# Kafka Retry Framework configuration
+kafka:
+  retry:
+    enabled: true
+    auto-create-topics: true
+    default-replication-factor: 1
+    
+    topics:
+      orders.events:
+        main-partitions: 12
+        max-total-retry-duration: PT24H
+        include-retry-history: true
+        history-max-entries: 10
+        
+        tiers:
+          - tier: 1
+            delay: PT30S
+            partitions: 6
+            retention: PT2H
+            consumer:
+              concurrency: 2
+              max-poll-records: 100
+              max-poll-interval: PT1M
+              
+          - tier: 2
+            delay: PT5M
+            partitions: 4
+            retention: PT6H
+            consumer:
+              concurrency: 2
+              max-poll-records: 50
+              max-poll-interval: PT10M
+              
+          - tier: 3
+            delay: PT30M
+            partitions: 2
+            retention: PT24H
+            consumer:
+              concurrency: 1
+              max-poll-records: 20
+              max-poll-interval: PT45M
+              
+          - tier: 4
+            delay: PT2H
+            partitions: 2
+            retention: PT48H
+            consumer:
+              concurrency: 1
+              max-poll-records: 10
+              max-poll-interval: PT3H
+        
+        dlt:
+          partitions: 2
+          retention: P30D
+          alert-on-arrival: true
+    
+    error-classification:
+      retryable:
+        - java.net.ConnectException
+        - java.net.SocketTimeoutException
+      non-retryable:
+        - com.example.kafka.retry.sample.processor.OrderProcessor.ValidationException
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.example.kafka.retry: DEBUG
+    org.apache.kafka: WARN

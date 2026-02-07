@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+    id 'org.springframework.boot' apply false
+}
+
+description = 'Kafka Retry Framework - Spring Boot Starter'
+
+dependencies {
+    api project(':kafka-retry-core')
+    
+    // Spring Boot
+    api 'org.springframework.boot:spring-boot-starter'
+    api 'org.springframework.boot:spring-boot-autoconfigure'
+    api 'org.springframework.kafka:spring-kafka'
+    
+    // Configuration processor for IDE support
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    
+    // Actuator for metrics
+    compileOnly 'org.springframework.boot:spring-boot-starter-actuator'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+    testImplementation 'org.testcontainers:kafka:1.19.8'
+    testImplementation 'org.awaitility:awaitility:4.2.1'
+}

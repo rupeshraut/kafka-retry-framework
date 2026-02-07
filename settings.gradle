@@ -1,0 +1,6 @@
+rootProject.name = 'kafka-retry-framework'
+
+include 'kafka-retry-core'
+include 'kafka-retry-spring-boot-starter'
+include 'kafka-retry-admin'
+include 'kafka-retry-sample'

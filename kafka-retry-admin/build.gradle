@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+    id 'org.springframework.boot' apply false
+}
+
+description = 'Kafka Retry Framework - Admin Module for DLT Management'
+
+dependencies {
+    api project(':kafka-retry-core')
+    api project(':kafka-retry-spring-boot-starter')
+    
+    // Spring Boot Web for REST API
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    
+    // Data persistence options
+    compileOnly 'org.springframework.boot:spring-boot-starter-data-mongodb'
+    compileOnly 'org.springframework.boot:spring-boot-starter-data-jpa'
+    
+    // Validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+}
